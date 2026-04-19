@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.vscode/
+.pytest_cache/
+.coverage
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local experiment artifacts
+*.tmp
+*.swp
+*.swo

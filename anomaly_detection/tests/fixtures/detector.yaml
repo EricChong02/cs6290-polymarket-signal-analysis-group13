@@ -1,0 +1,24 @@
+zscore:
+  window_size: 10
+  z_threshold: 2.5
+  min_data_points: 5
+
+volume:
+  surge_ratio: 2.0
+  lookback_minutes: 5
+
+threshold:
+  rules_path: "config/threshold_rules.yaml"
+
+fusion:
+  min_confidence: 0.6
+  conflict_weight_z: 0.65
+  conflict_weight_v: 0.35
+
+pipeline:
+  watch_interval_sec: 60
+  output_format: "parquet"
+  max_retry: 3
+  data_input_dir: "data/input"
+  data_output_dir: "data/output"
+  report_output_dir: "data/report"

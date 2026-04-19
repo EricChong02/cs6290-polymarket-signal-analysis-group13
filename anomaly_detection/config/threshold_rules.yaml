@@ -1,0 +1,44 @@
+# 阈值规则配置 (基于 threat_model_v3.0)
+# ==========================================
+# 9种威胁类型的可观测信号量化阈值
+# 规则按优先级顺序匹配，第一条命中规则生效
+
+threshold_rules:
+  # 洗盘交易：10min成交量增幅≥200%、赔率变动≤±5%
+  - threat_type: "wash_trading"
+    priority: 1
+    conditions:
+      volume_surge_ratio: 3.0        # 10分钟内成交量涨200% (ratio≥3.0)
+      price_change_max: 0.05         # 赔率变幅 ≤ 5%
+    anomaly_type: "wash_trading"
+
+  # 短期赔率爆炒：5min赔率变动≥±20%、成交量增≥150%
+  - threat_type: "odds_manipulation"
+    priority: 2
+    conditions:
+      price_change_min: 0.20         # 5min赔率变动 ≥ 20%
+      volume_surge_ratio: 2.5        # 成交量增 ≥ 150%
+    anomaly_type: "odds_manipulation"
+
+  # 量价背离：量增≥100%且赔率跌≥10% 或 量缩≥80%且赔率涨≥10%
+  - threat_type: "volume_price_divergence"
+    priority: 3
+    conditions:
+      volume_drop_ratio: 0.2         # 量缩 ≥ 80%
+      price_change_min: 0.10         # 赔率变幅 ≥ 10%
+    anomaly_type: "volume_price_divergence"
+
+  # 单边流动性操纵：低流动性环境下赔率变动≥±15%
+  - threat_type: "unilateral_liquidity"
+    priority: 4
+    conditions:
+      liquidity_max: 100.0           # 低流动性环境
+      price_change_min: 0.15         # 赔率变幅 ≥ 15%
+    anomaly_type: "unilateral_liquidity"
+
+  # 虚假挂单：撤单率≥90%、挂单量增幅≥300%
+  - threat_type: "spoofing"
+    priority: 5
+    conditions:
+      order_cancel_ratio: 0.9        # 撤单率 ≥ 90%
+    anomaly_type: "spoofing"

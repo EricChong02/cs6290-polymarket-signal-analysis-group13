@@ -1,0 +1,33 @@
+# 异常检测模块配置文件
+# =====================
+# 所有配置项均可通过 ParameterTuner 进行网格搜索调优
+
+# Z-Score 检测器配置
+zscore:
+  window_size: 30           # 滚动窗口大小（分钟）
+  z_threshold: 2.5          # Z-score 异常判定阈值
+  min_data_points: 10       # 最少数据点数，低于此值触发降级
+
+# Volume 检测器配置
+volume:
+  surge_ratio: 2.0          # 成交量激增倍数阈值（200%）
+  lookback_minutes: 10      # 回溯窗口大小（分钟）
+
+# Threshold 兜底检测器配置
+threshold:
+  rules_path: "config/threshold_rules.yaml"  # 阈值规则文件路径
+
+# 融合决策引擎配置
+fusion:
+  min_confidence: 0.6       # 最低置信度阈值，低于此值标注 review_required
+  conflict_weight_z: 0.65    # Z-Score 在冲突加权中的权重
+  conflict_weight_v: 0.35    # Volume 在冲突加权中的权重
+
+# Pipeline 联动调度配置
+pipeline:
+  watch_interval_sec: 60     # 目录监控轮询间隔（秒）
+  output_format: "parquet"   # 输出文件格式: "csv" 或 "parquet"
+  max_retry: 3               # 检测失败最大重试次数
+  data_input_dir: "data/input"    # 成员1号数据仓库目录
+  data_output_dir: "data/output"   # 成员4号输入目录
+  report_output_dir: "data/report" # 成员3号闭环验证报告目录
